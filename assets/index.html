@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Common Ground · Voting</title>
+  <link rel="stylesheet" href="/assets/css/voting.css">
+  <link rel="stylesheet" href="/assets/css/budget.css">
+  <link rel="stylesheet" href="/assets/css/agora.css">
+  <script type="module" src="/assets/js/voting.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">◉ Common Ground</a><span><span id="identity">Connecting…</span> · <span id="health" class="status">Checking sync…</span></span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">YOUR COMMUNITY, YOUR VOICE</p><h1>Decide what matters.<br><span>Build it together.</span></h1><p>Rate ideas and shape shared budgets with your SyftBox community.</p></section>
+    <aside id="demo" hidden>Local demo workspace. Use a connected SyftBox datasite to vote with others.</aside>
+    <p><a href="/hierarchy">Orçamentos multinível / Multi-level budgets</a></p>
+    <div class="toolbar"><nav aria-label="Election type"><button data-filter="all" aria-pressed="true">All decisions</button><button data-filter="rating" aria-pressed="false">Rated voting</button><button data-filter="budget" aria-pressed="false">Budgets</button></nav><div><button id="help">Help</button> <button id="about">About</button> <button id="import-decision">Import JSON</button> <button id="restore-backup">Restore owner backup</button> <input id="backup-file" type="file" accept="application/json,.json" hidden> <button id="new" class="primary">＋ New decision</button></div></div>
+    <div class="summary"><span id="summary">Loading decisions…</span><button id="refresh">Refresh</button></div>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="elections" aria-label="Community decisions"></section>
+    <section id="agora" class="agora-section" aria-label="Avatar mediation laboratory"></section>
+    <footer>SyftBox delivers each encrypted ballot to the decision creator. Results require at least 3 valid ballots at closing time. The creator holds the key and could decrypt individual ballots.</footer>
+  </main>
+  <dialog id="editor"><form id="draft-form"><div class="dialog-title"><h2 id="editor-title">New decision</h2><button type="button" id="cancel" aria-label="Close">✕</button></div>
+    <label>Decision type<select name="kind"><option value="rating">Rated voting</option><option value="budget">Participatory budget</option></select></label>
+    <label>Question<input name="question" required maxlength="500" placeholder="What should we decide together?"></label>
+    <label>Context<textarea name="description" maxlength="3000" placeholder="Give people the context they need to participate."></textarea></label>
+    <div id="rating-fields" class="columns"><label>0 means<input name="lower_label" value="Strongly disagree" required maxlength="500"></label><label>100 means<input name="upper_label" value="Strongly agree" required maxlength="500"></label></div>
+    <section id="budget-fields" hidden><div class="columns"><label>Total budget<input name="total_budget" type="number" min="0.01" step="0.01" value="100000"></label><label>Currency<input name="currency" value="USD" maxlength="3" pattern="[A-Z]{3}"></label></div><p>Add projects and optional subprojects. Each group's allocation will total 100%.</p><div id="tree-editor"></div><button id="import-budget" type="button">Import budget JSON</button><input id="budget-file" type="file" accept="application/json,.json" hidden></section>
+    <p id="form-error" role="alert"></p><button type="submit" class="primary" id="save">Create decision</button>
+  </form></dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">Close voting?</h2><p id="confirm-message"></p><p>Closing is final. It counts the valid ballots the creator has received and excludes later arrivals.</p><div class="columns"><button id="confirm-cancel">Keep open</button><button id="confirm-close" class="primary">Close voting</button></div></dialog>
+  <dialog id="help-dialog"><div class="dialog-title"><h2>How this works</h2><button type="button" data-dialog-close aria-label="Close">✕</button></div><p>Create a rated decision or shared budget, then invite people through SyftBox. Your app encrypts your ballot and queues it for the creator. The creator’s confirmation and the final count appear as this device syncs.</p><p>Use the pie chart to adjust a budget. The tree view shows nested projects. Imported legacy budget percentages become editable suggestions. Store owner backups offline because they contain the private decryption key.</p><button type="button" data-dialog-close>Close</button></dialog>
+  <dialog id="about-dialog"><div class="dialog-title"><h2>About Common Ground</h2><button type="button" data-dialog-close aria-label="Close">✕</button></div><p>SyftBox shares definitions and final results with the community. The voter and creator have access to the encrypted ballot and its confirmation. The decryption key stays with the creator.</p><p>The mediation laboratory runs separately from voting and offers synthetic or Jev-backed experiments.</p><button type="button" data-dialog-close>Close</button></dialog>
+</body>
+</html>

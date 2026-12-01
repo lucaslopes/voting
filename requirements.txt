@@ -1,0 +1,5 @@
+syft-core==0.2.8
+syft-event==0.4.1
+fastsyftbox==0.1.21
+phe==1.5.0
+httpx==0.28.1

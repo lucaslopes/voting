@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Orçamento participativo · Common Ground</title>
+  <link rel="stylesheet" href="/assets/css/hierarchy.css">
+  <script type="module" src="/assets/js/hierarchy.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-text="skip">Ir para o conteúdo</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="Common Ground">
+        <span class="brand-mark" aria-hidden="true">◒</span><span>Common Ground</span>
+      </a>
+      <div class="header-tools">
+        <span id="identity" class="identity" data-text="connecting">Conectando ao SyftBox…</span>
+        <label class="visually-hidden" for="locale" data-text="language">Idioma</label>
+        <select id="locale">
+          <option value="pt-BR" lang="pt-BR">Português</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <div class="page-heading">
+      <div>
+        <h1 data-text="title">Orçamento participativo</h1>
+        <p data-text="intro">Veja o que está em discussão e escolha de quais decisões participar.</p>
+      </div>
+      <button id="privacy" type="button" data-text="privacy">Privacidade</button>
+    </div>
+    <div class="connection">
+      <div><span id="network"></span><span id="sync" data-text="syncUnknown">Sincronização ainda não observada</span></div>
+      <button id="refresh" type="button" data-text="refresh">Atualizar</button>
+    </div>
+    <p id="local-worker-warning" class="notice" role="status" hidden></p>
+    <p id="mode" class="notice" hidden></p>
+    <p id="announcement" class="visually-hidden" role="status"></p>
+    <div id="app-error" class="message" role="alert" hidden></div>
+    <nav id="sections" class="tabs" aria-label="Orçamentos" data-label="navigation">
+      <a id="explore-tab" href="#explore" data-text="explore" aria-current="page">Explorar</a>
+      <a id="mine-tab" href="#mine" data-text="mine">Minhas participações</a>
+      <a id="organize-tab" href="#organize" data-text="organize">Organizar</a>
+    </nav>
+    <section id="catalogue" aria-labelledby="catalogue-title">
+      <h2 id="catalogue-title" tabindex="-1" data-text="explore">Explorar</h2>
+      <form id="filters">
+        <div class="filter-grid">
+          <label><span data-text="search">Buscar orçamento</span>
+            <input name="q" type="search" maxlength="120" autocomplete="off" data-placeholder="searchPlaceholder">
+          </label>
+          <label><span id="status-label" data-text="status">Situação</span>
+            <select name="status" aria-labelledby="status-label">
+              <option value="" data-text="all">Todas</option>
+              <option value="open" data-text="election_open">Aberta</option>
+              <option value="scheduled" data-text="election_scheduled">Agendada</option>
+              <option value="published" data-text="election_published">Resultado publicado</option>
+              <option value="withheld" data-text="election_withheld">Resultado retido</option>
+            </select>
+          </label>
+          <label><span id="budget-language-label" data-text="budgetLanguage">Idioma da proposta</span>
+            <select name="locale" aria-labelledby="budget-language-label">
+              <option value="" data-text="all">Todas</option>
+              <option value="pt-BR" lang="pt-BR">Português</option>
+              <option value="en" lang="en">English</option>
+            </select>
+          </label>
+          <label><span id="deadline-label" data-text="deadline">Prazo</span>
+            <select name="deadline" aria-labelledby="deadline-label">
+              <option value="" data-text="all">Todas</option>
+              <option value="week" data-text="deadlineWeek">Próximos 7 dias</option>
+              <option value="month" data-text="deadlineMonth">Próximos 30 dias</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-secondary">
+          <label><span data-text="topic">Tema</span><input name="topic" maxlength="80" autocomplete="off"></label>
+          <label><span data-text="region">Localidade</span><input name="region" maxlength="80" autocomplete="off"></label>
+          <button type="submit" data-text="searchAction">Buscar</button>
+          <button id="clear-filters" type="reset" data-text="clear">Limpar</button>
+        </div>
+      </form>
+      <p id="catalogue-message" class="subtle"></p>
+      <section id="saved-vote-section" aria-labelledby="saved-vote-title" hidden>
+        <h3 id="saved-vote-title" tabindex="-1" data-text="savedVoteTitle">Votos cifrados neste navegador</h3>
+        <p id="saved-vote-incomplete" class="notice" role="status" hidden></p>
+        <button id="saved-vote-retry" type="button" data-text="savedVoteRetry" hidden>Tentar novamente</button>
+        <ul id="saved-vote-items" class="cards"></ul>
+        <div id="saved-vote-pagination" class="actions" hidden>
+          <button id="saved-vote-previous" type="button" data-text="savedVotePrevious">Votos salvos anteriores</button>
+          <span id="saved-vote-page"></span>
+          <button id="saved-vote-next" type="button" data-text="savedVoteNext">Próximos votos salvos</button>
+        </div>
+      </section>
+      <section id="legacy-vote-section" aria-labelledby="legacy-vote-title" hidden>
+        <h3 id="legacy-vote-title" tabindex="-1" data-text="legacyVoteTitle">Cópias antigas neste navegador</h3>
+        <p class="notice" data-text="legacyVoteWarning">Não é possível confirmar a rede dessas cópias antigas. Elas ficam preservadas e não serão enviadas automaticamente. A recuperação segura ainda não está disponível.</p>
+        <p id="legacy-vote-incomplete" role="status" data-text="savedVoteIncomplete" hidden></p>
+        <ul id="legacy-vote-items"></ul>
+        <div id="legacy-vote-pagination" class="actions" hidden>
+          <button id="legacy-vote-previous" type="button" data-text="previous">Página anterior</button>
+          <span id="legacy-vote-page"></span>
+          <button id="legacy-vote-next" type="button" data-text="next">Próxima página</button>
+        </div>
+      </section>
+      <ul id="items" class="cards"></ul>
+      <div id="pagination" class="actions" hidden>
+        <button id="previous-page" type="button" data-text="previous">Página anterior</button>
+        <span id="page-label"></span>
+        <button id="next-page" type="button" data-text="next">Próxima página</button>
+      </div>
+    </section>
+    <section id="detail" aria-labelledby="detail-title" hidden></section>
+    <section id="organizer" aria-labelledby="organizer-title" hidden></section>
+  </main>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" data-text="privacy">Privacidade</h2>
+    <p id="privacy-worker-warning" class="notice" role="status" hidden></p>
+    <p data-text="privacyContent">Propostas públicas e resultados autorizados podem ser compartilhados. A rede pode observar o datasite, horários e frequência de sincronização; o organizador pode saber quem enviou um voto. Esses dados podem revelar participação.</p>
+    <p data-text="privacyResults">Quando publicado, o resultado agregado pode revelar preferências em grupos pequenos ou em decisões relacionadas.</p>
+    <p data-text="privacyReceipts">O recibo informa estados relatados pelo aplicativo ou organizador. Conferir uma cópia não prova, por si só, que o voto entrou na apuração.</p>
+    <div id="privacy-lab-details" hidden>
+      <p data-text="privacyLabCopy">No laboratório, o navegador cifra o voto de teste antes do envio. Cópias cifradas podem ficar neste navegador e no aplicativo local. Limpar dados, trocar de dispositivo ou mudar o endereço do aplicativo pode impedir a recuperação.</p>
+      <p data-text="privacyLabCustody">Quando a apuração usa custódia por limiar, os custódios guardam partes da chave. No laboratório, esses papéis podem ser simulados; sua independência e segurança para votos reais não foram demonstradas. Use apenas escolhas fictícias.</p>
+    </div>
+    <p id="privacy-mode"></p>
+    <form method="dialog" class="actions"><button type="submit" data-text="close">Fechar</button></form>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <h2 id="review-title" data-text="review">Revisar distribuição</h2>
+    <p id="review-worker-warning" class="notice" role="status" hidden></p>
+    <div id="review-content"></div>
+    <p id="review-status" role="status" hidden></p>
+    <form method="dialog" id="review-actions" class="actions">
+      <button type="submit" id="review-back" data-text="editAllocation">Voltar à distribuição</button>
+    </form>
+  </dialog>
+</body>
+</html>
