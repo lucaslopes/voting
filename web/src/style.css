@@ -959,3 +959,32 @@ input[type='range'] {
   }
 
 }
+
+/* The guide keeps instructional content readable at every viewport width. */
+.guide-page { max-width: 1050px; margin: 0 auto; padding: 36px 24px 64px; }
+.guide-page section { margin: 48px 0; }
+.guide-page section > p, .guide-page section > ul, .guide-page section > ol { max-width: 78ch; }
+.guide-page li { margin-bottom: 10px; }
+.guide-hero { margin-top: 24px; padding: clamp(24px, 5vw, 54px); border-radius: 22px; background: #193c36; color: #fff; }
+.guide-hero h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 16px; }
+.guide-hero p { max-width: 60ch; }
+.guide-eyebrow { font-size: .75rem; letter-spacing: .12em; font-weight: 700; }
+.guide-cards, .guide-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.guide-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.guide-cards article { padding: 20px; background: #f1f5ed; border: 1px solid #d9e4d5; border-radius: 15px; }
+.guide-cards article > span { color: #4a745d; font-weight: 700; }
+.guide-cards h3 { margin: 12px 0 6px; }
+.guide-cards p { margin: 0; }
+.guide-lede { max-width: 65ch; }
+.guide-actions { margin-top: 22px; align-items: center; flex-wrap: wrap; }
+.guide-cta { display: inline-block; background: #244e41; color: #fff; border-radius: 9px; padding: 10px 16px; font-weight: 700; text-decoration: none; }
+.guide-cta:hover { background: #193c36; color: #fff; }
+.guide-note { padding: 16px 20px; border-left: 4px solid #648869; background: #edf3e9; }
+.guide-code { background: #193c36; color: #fff; border-radius: 12px; padding: 18px; overflow-x: auto; max-width: 100%; }
+.guide-flow { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: guide-step; padding: 0; }
+.guide-flow li { counter-increment: guide-step; padding: 16px; border: 1px solid #dce4da; border-radius: 12px; background: white; }
+.guide-flow li::before { content: counter(guide-step, decimal-leading-zero); display: block; color: #4a745d; font-weight: 700; }
+.guide-architecture { padding: 16px 20px; border-radius: 12px; background: #eef3eb; overflow-wrap: anywhere; }
+@media (max-width: 650px) { .guide-page { padding: 24px 16px 48px; } .guide-cards, .guide-columns, .guide-flow { grid-template-columns: 1fr; } }
+.guide-section-link { margin-top: 14px; padding: 0; background: transparent; border: 0; color: #244e41; text-align: left; text-decoration: underline; }
+.guide-lane { display: block; width: fit-content; margin: 8px 0; padding: 3px 8px; border-radius: 5px; background: #dce7d5; color: #193c36; font-size: .8rem; font-weight: 700; }

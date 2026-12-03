@@ -271,7 +271,7 @@ export default {
   "help.clientGuide": "SyftBox setup guide",
   "help.uvGuide": "Install uv",
   "help.installTitle": "Install Common Ground",
-  "help.installBody": "Run these commands in your terminal to download the gh-pages branch and install the app. The checkout is named syftbox-voting so everyone installs it under the same name.",
+  "help.installBody": "Run these commands in your terminal to download the main branch and install the app. The checkout is named syftbox-voting so everyone installs it under the same name.",
   "help.openTitle": "Open the installed app",
   "help.openBody": "Find syftbox-voting in your SyftBox client and open its assigned local URL. If your client leaves the port at its default, open http://127.0.0.1:8080 once the app starts. Use that interface to work on the network with your authenticated datasite.",
   "help.voteTitle": "Publish, vote, and check delivery",

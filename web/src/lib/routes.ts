@@ -4,6 +4,7 @@ const paths = {
   budget: '#/practice/budget',
   workspace: '#/my-votes',
   lab: '#/agora-lab',
+  guide: '#/how-it-works',
 } as const
 
 export type Page = keyof typeof paths

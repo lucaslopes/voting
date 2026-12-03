@@ -15,6 +15,7 @@ import DemoBallotView from '@/components/DemoBallot.vue'
 import WorkspaceView from '@/components/WorkspaceView.vue'
 import ElectionEditorDialog from '@/components/ElectionEditorDialog.vue'
 import HelpDialog from '@/components/HelpDialog.vue'
+import GuidePage from '@/components/GuidePage.vue'
 import AboutDialog from '@/components/AboutDialog.vue'
 import ProfileDialog from '@/components/ProfileDialog.vue'
 import SyncDialog from '@/components/SyncDialog.vue'
@@ -41,7 +42,7 @@ const { canInstall, online, needRefresh, offlineReady, install, updateServiceWor
 const openMinedLogo = `${import.meta.env.BASE_URL}brand/OpenMined-Logo.svg`
 const route = ref(currentRoute())
 const page = computed(() => route.value.page)
-const showDemo = computed(() => page.value !== 'workspace' && page.value !== 'lab')
+const showDemo = computed(() => page.value === 'home' || page.value === 'rating' || page.value === 'budget')
 const main = ref<HTMLElement | null>(null)
 const demoBallots = reactive(readDemoBallots())
 const profileOpen = ref(false)
@@ -69,7 +70,7 @@ const jevDialogOpen = computed({
 })
 
 function loadLocalWorkspace(): void {
-  if (page.value === 'rating' || page.value === 'budget') return
+  if (page.value === 'rating' || page.value === 'budget' || page.value === 'guide') return
   if (!ready.value && !initializing.value && !fatalError.value) void store.initialize()
 }
 
@@ -200,6 +201,7 @@ function showWorkspace(): void {
         :linked-election="route.election" @new-decision="newDecision"
         @import-file="importFile" @profiles="changeProfileDialog(true)" />
 
+      <GuidePage v-else-if="page === 'guide'" />
       <div v-else class="lab-page">
         <a class="back-link" :href="routeHref('home')"><span aria-hidden="true">←</span> {{ t('nav.backDemo') }}</a>
         <h1 tabindex="-1">{{ t('nav.agora') }}</h1>
@@ -207,11 +209,11 @@ function showWorkspace(): void {
         <AgoraPanel v-else-if="!fatalError" @request-approval="withProfile(store.approveAgora)" />
       </div>
 
-      <div v-if="!showDemo && fatalError" class="workspace-error" role="alert">
+      <div v-if="(page === 'workspace' || page === 'lab') && fatalError" class="workspace-error" role="alert">
         <p>{{ t('workspace.openFailed', { detail: fatalError }) }}</p>
         <button type="button" @click="store.initialize()">{{ t('common.retry') }}</button>
       </div>
-      <p v-if="!showDemo && notice" class="app-notice" role="status" :class="{ error: notice.error }">
+      <p v-if="(page === 'workspace' || page === 'lab') && notice" class="app-notice" role="status" :class="{ error: notice.error }">
         {{ [notice.message, ...notice.details].map(text).join(' ') }}
       </p>
 

@@ -14,6 +14,11 @@ describe('public app links', () => {
     expect(readRoute(current)).toEqual(route)
   })
 
+  it('round-trips the public guide route', () => {
+    expect(routeHref('guide')).toBe('#/how-it-works')
+    expect(readRoute('#/how-it-works').page).toBe('guide')
+  })
+
   it('round-trips English sample slugs and opaque custom level IDs', () => {
     expect(readRoute('#/practice/budget?level=accessible-paths').level).toBe('caminhos')
     const custom = 'e90b2381dba84976b7d0b0db61574dd7'
