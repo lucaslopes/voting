@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Search, X } from '@lucide/vue'
 import { computed, ref, useId } from 'vue'
 import { useI18n } from '@/i18n'
 import { guideLessons } from '@/lib/guide-lessons'
@@ -6,38 +7,38 @@ import { searchGuide } from '@/lib/search-guide'
 import '@/guide-search.css'
 
 const emit = defineEmits<{ select: [lessonId: string, stepIndex: number] }>()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const inputId = useId()
+const input = ref<HTMLInputElement | null>(null)
 const query = ref('')
 const results = computed(() => searchGuide(guideLessons[locale.value].lessons, query.value))
-const isPortuguese = computed(() => locale.value === 'pt-BR')
-const status = computed(() => {
-  if (!query.value.trim()) return ''
-  const count = results.value.length
-  if (isPortuguese.value) return count === 1 ? '1 passo encontrado' : `${count} passos encontrados`
-  return count === 1 ? '1 step found' : `${count} steps found`
-})
+
+function clear(): void {
+  query.value = ''
+  input.value?.focus()
+}
 </script>
 
 <template>
-  <section class="guide-search" :aria-labelledby="`${inputId}-title`">
-    <h2 :id="`${inputId}-title`">{{ isPortuguese ? 'Procurar no guia' : 'Search the guide' }}</h2>
-    <p>{{ isPortuguese ? 'Digite uma ou mais palavras para encontrar um passo.' : 'Type one or more words to find a step.' }}</p>
-    <label :for="inputId">{{ isPortuguese ? 'O que você procura?' : 'What are you looking for?' }}</label>
+  <div class="guide-search" role="search">
+    <label class="guide-sr-only" :for="inputId">{{ t('guide.searchTitle') }}</label>
     <div class="guide-search-field">
-      <input :id="inputId" v-model="query" type="search" :placeholder="isPortuguese ? 'Ex.: receber voto, instalar, senha' : 'E.g. receive a vote, install, password'" autocomplete="off" />
-      <button v-if="query" type="button" class="guide-search-clear" @click="query = ''">{{ isPortuguese ? 'Limpar' : 'Clear' }}</button>
+      <Search :size="20" aria-hidden="true" />
+      <input :id="inputId" ref="input" v-model="query" type="search" :placeholder="t('guide.searchPlaceholder')" autocomplete="off" autofocus />
+      <button v-if="query" type="button" class="guide-search-clear" :aria-label="t('guide.clearSearch')" @click="clear">
+        <X :size="18" aria-hidden="true" />
+      </button>
     </div>
-    <p class="guide-search-status" role="status">{{ status }}</p>
-    <p v-if="query.trim() && !results.length" class="guide-search-empty">{{ isPortuguese ? 'Não encontramos essa palavra. Tente outra forma de dizer ou procure apenas uma palavra.' : 'We could not find that phrase. Try different words or search for just one word.' }}</p>
+    <p class="guide-search-status" role="status">{{ query.trim() ? t('guide.searchResults', { count: results.length }) : '' }}</p>
+    <p v-if="query.trim() && !results.length" class="guide-search-empty">{{ t('guide.noResults') }}</p>
     <ul v-if="results.length" class="guide-search-results">
       <li v-for="result in results" :key="`${result.lessonId}-${result.stepIndex}`">
         <button type="button" class="guide-search-result" @click="emit('select', result.lessonId, result.stepIndex)">
-          <span class="guide-search-location">{{ result.lessonTitle }} · {{ isPortuguese ? 'Passo' : 'Step' }} {{ result.stepIndex + 1 }}</span>
+          <span class="guide-search-location">{{ t('guide.searchLocation', { lesson: result.lessonTitle, step: result.stepIndex + 1 }) }}</span>
           <strong>{{ result.stepTitle }}</strong>
-          <span>{{ result.description }}</span>
+          <span class="guide-search-preview">{{ result.description }}</span>
         </button>
       </li>
     </ul>
-  </section>
+  </div>
 </template>

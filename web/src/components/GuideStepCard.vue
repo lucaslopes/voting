@@ -1,26 +1,51 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { AppWindow, CircleCheck, Copy } from '@lucide/vue'
+import { ref, useId } from 'vue'
 import { useI18n } from '@/i18n'
 import { routeHref } from '@/lib/routes'
-import { guideLessons, type GuideStep } from '@/lib/guide-lessons'
+import type { GuideStep } from '@/lib/guide-lessons'
 
 defineProps<{ step: GuideStep }>()
-const { locale } = useI18n()
-const c = computed(() => guideLessons[locale.value])
-const status = ref('')
-const links = { home: routeHref('home'), workspace: routeHref('workspace'), syftbox: 'https://syftbox-documentation.openmined.org/get-started', uv: 'https://docs.astral.sh/uv/getting-started/installation/', git: 'https://git-scm.com/downloads' }
-async function copy(command: string): Promise<void> {
-  try { await navigator.clipboard.writeText(command); status.value = c.value.copied }
-  catch { status.value = c.value.copyFailed }
+const { t } = useI18n()
+const status = ref<'copied' | 'failed' | null>(null)
+const tabNoteId = useId()
+const links = {
+  home: { href: routeHref('home'), label: 'guide.openExamples' },
+  workspace: { href: routeHref('workspace'), label: 'guide.openWorkspace' },
+  syftbox: { href: 'https://syftbox-documentation.openmined.org/get-started', label: 'guide.openSyftBox' },
+  uv: { href: 'https://docs.astral.sh/uv/getting-started/installation/', label: 'guide.openUv' },
+  git: { href: 'https://git-scm.com/downloads', label: 'guide.openGit' },
+} as const
+
+async function copyCommand(command: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(command)
+    status.value = 'copied'
+  } catch {
+    status.value = 'failed'
+  }
 }
 </script>
 
 <template>
   <div class="guide-step-card">
     <p>{{ step.body }}</p>
-    <a v-if="step.link" class="guide-open-link" :href="links[step.link]" target="_blank" rel="noopener noreferrer">{{ c.open }}: {{ step.link === 'syftbox' ? 'SyftBox' : step.link === 'uv' ? 'uv' : step.link === 'git' ? 'Git' : step.link === 'workspace' ? (locale === 'pt-BR' ? 'Minhas votações' : 'My votes') : 'Common Ground' }} ({{ locale === 'pt-BR' ? 'opcional, abre em outra aba' : 'optional, opens in a new tab' }})</a>
-    <p v-if="step.link" class="guide-return">{{ locale === 'pt-BR' ? 'Se abrir, volte a esta aba para continuar o guia.' : 'If you open it, return to this tab to continue the guide.' }}</p>
-    <div v-if="step.command" class="guide-command"><pre><code>{{ step.command }}</code></pre><button type="button" @click="copy(step.command)">{{ c.copy }}</button><p role="status">{{ status }}</p></div>
-    <div v-if="step.expect" class="guide-expected"><strong>{{ c.expected }}</strong><p>{{ step.expect }}</p></div>
+    <div v-if="step.link" class="guide-optional">
+      <a class="guide-action guide-open-link" :href="links[step.link].href" :aria-describedby="tabNoteId" target="_blank" rel="noopener noreferrer">
+        <AppWindow :size="18" aria-hidden="true" /> {{ t(links[step.link].label) }}
+      </a>
+      <small :id="tabNoteId">{{ t('guide.optionalTab') }}</small>
+    </div>
+    <div v-if="step.command" class="guide-command">
+      <pre><code>{{ step.command }}</code></pre>
+      <button type="button" class="guide-action" @click="copyCommand(step.command)">
+        <Copy :size="17" aria-hidden="true" /> {{ t('guide.copyCommand') }}
+      </button>
+      <p role="status">{{ status ? t(status === 'copied' ? 'guide.commandCopied' : 'guide.commandCopyFailed') : '' }}</p>
+    </div>
+    <div v-if="step.expect" class="guide-expected">
+      <CircleCheck :size="21" aria-hidden="true" />
+      <div><strong>{{ t('guide.expected') }}</strong><p>{{ step.expect }}</p></div>
+    </div>
   </div>
 </template>

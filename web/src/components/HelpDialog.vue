@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Bike, BookOpen, FileDown, Network } from '@lucide/vue'
 import { useI18n } from '@/i18n'
 import { routeHref } from '@/lib/routes'
 import ModalDialog from './ModalDialog.vue'
@@ -11,17 +12,16 @@ const open = defineModel<boolean>({ required: true })
       <p v-if="locale === 'pt-BR'">Quer votar ou organizar uma votação? Vamos explicar com calma, uma etapa de cada vez.</p>
       <p v-else>Want to vote or organize a vote? We will explain each step, one at a time.</p>
       <div class="guide-dialog-options">
-        <p v-if="locale === 'pt-BR'"><strong>Quer treinar?</strong> Experimente uma votação de exemplo. Seu voto de teste não é enviado ao bairro.</p>
-        <p v-else><strong>Want to practice?</strong> Try an example. Your practice vote is not sent to your community.</p>
-        <p v-if="locale === 'pt-BR'"><strong>Recebeu uma votação?</strong> Veja como abrir o arquivo, votar e enviar sua resposta de volta.</p>
-        <p v-else><strong>Received a vote?</strong> Learn how to open the file, vote and send your answer back.</p>
-        <p v-if="locale === 'pt-BR'"><strong>Vai usar o SyftBox?</strong> Veja como preparar o computador e participar pela rede.</p>
-        <p v-else><strong>Using SyftBox?</strong> Learn how to prepare your computer and participate over the network.</p>
+        <p><Bike :size="20" aria-hidden="true" /><span>{{ locale === 'pt-BR' ? 'Experimente um voto de teste' : 'Try a practice vote' }}</span></p>
+        <p><FileDown :size="20" aria-hidden="true" /><span>{{ locale === 'pt-BR' ? 'Vote usando um arquivo recebido' : 'Vote using a file you received' }}</span></p>
+        <p><Network :size="20" aria-hidden="true" /><span>{{ locale === 'pt-BR' ? 'Prepare seu computador para usar o SyftBox' : 'Set up your computer to use SyftBox' }}</span></p>
       </div>
     </div>
     <div class="dialog-actions guide-actions">
       <button type="button" @click="open = false">{{ t('common.close') }}</button>
-      <a class="guide-cta" :href="routeHref('guide')" @click="open = false">{{ locale === 'pt-BR' ? 'Ver o passo a passo' : 'See the step-by-step guide' }}</a>
+      <a class="guide-action guide-action--primary" :href="routeHref('guide')" @click="open = false">
+        <BookOpen :size="18" aria-hidden="true" /> {{ locale === 'pt-BR' ? 'Abrir o guia' : 'Open the guide' }}
+      </a>
     </div>
   </ModalDialog>
 </template>

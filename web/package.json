@@ -13,6 +13,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@lucide/vue": "^1.87.0",
     "idb": "^8.0.4",
     "paillier-bigint": "^3.4.3",
     "pinia": "^4.1.0",

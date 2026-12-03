@@ -1,25 +1,24 @@
 // Each instruction corresponds to a visible action in the current application.
 export type GuideStep = { title: string; body: string; expect?: string; link?: 'home' | 'workspace' | 'syftbox' | 'uv' | 'git'; command?: string }
 export type GuideLesson = { id: string; title: string; intro: string; steps: GuideStep[] }
-export const guideLessons: Record<'pt-BR' | 'en-US', { welcome: string; lead: string; choose: string; start: string; menu: string; previous: string; next: string; progress: string; expected: string; open: string; copy: string; copied: string; copyFailed: string; finish: string; help: string; lessons: GuideLesson[] }> = {
+export const guideLessons: Record<'pt-BR' | 'en-US', { lessons: GuideLesson[] }> = {
   'pt-BR': {
-    welcome: 'Vamos fazer isso juntos', lead: 'Não precisa saber de informática para começar. Escolha o que você quer fazer. Vamos explicar uma coisa de cada vez.', choose: 'O que você quer fazer agora?', start: 'Começar', menu: 'Escolher outro caminho', previous: 'Voltar um passo', next: 'Próximo passo', progress: 'Passo {current} de {total}', expected: 'O que deve acontecer', open: 'Abrir', copy: 'Copiar comando', copied: 'Comando copiado.', copyFailed: 'Não foi possível copiar. Selecione o texto e copie com o teclado.', finish: 'Concluí estes passos', help: 'Se alguma tela estiver diferente ou você ficar em dúvida, peça ajuda a alguém de confiança. Não compartilhe senhas nem códigos recebidos por e-mail.',
     lessons: [
-      { id: 'practice', title: 'Quero experimentar antes', intro: 'Este é um treino. Ninguém do bairro receberá seu voto de teste.', steps: [
-        { title: 'Abra a página de exemplos', body: 'Abra a página inicial do Common Ground. Procure a frase “Experimente votar”.', link: 'home', expect: 'Você verá dois exemplos: uma ciclovia e um orçamento para a praça.' },
-        { title: 'Escolha a ciclovia', body: 'No cartão “Você apoia uma ciclovia no bairro?”, clique em “Dar minha nota”.', expect: 'A pergunta e uma barra para escolher sua nota aparecerão.' },
-        { title: 'Escolha sua nota', body: 'Mova a bolinha na barra. Zero significa que você não apoia; 100 significa que apoia totalmente. Você pode escolher qualquer valor entre eles.' },
-        { title: 'Envie seu voto de teste', body: 'Clique em “Enviar voto de teste”. Aguarde a confirmação na tela.', expect: 'Você verá um resultado simulado. Ele serve apenas para praticar e não é uma votação do bairro.' },
+      { id: 'practice', title: 'Treino de votação', intro: 'Seu voto de teste fica neste navegador.', steps: [
+        { title: 'Abra a página de exemplos', body: 'Na página inicial, procure “Experimente votar”.', link: 'home', expect: 'Dois exemplos: uma ciclovia e um orçamento para a praça.' },
+        { title: 'Escolha a ciclovia', body: 'Na pergunta sobre a ciclovia, clique em “Dar minha nota”.', expect: 'A pergunta aparece com uma barra para escolher a nota.' },
+        { title: 'Escolha sua nota', body: 'Mova a bolinha na barra. Zero significa “não apoio” e 100 significa “apoio totalmente”.' },
+        { title: 'Envie seu voto de teste', body: 'Clique em “Enviar voto de teste”.', expect: 'O resultado simulado aparece na tela.' },
       ] },
-      { id: 'participant', title: 'Recebi uma votação por arquivo', intro: 'Use este caminho se alguém enviou a você um arquivo da votação. O arquivo geralmente termina em .json.', steps: [
-        { title: 'Guarde o arquivo recebido', body: 'Peça o arquivo à pessoa que organiza a votação. Quando receber, salve-o no computador, por exemplo na pasta Downloads. Lembre onde o colocou.', expect: 'Você terá um arquivo da votação no seu computador.' },
+      { id: 'participant', title: 'Recebi uma votação por arquivo', intro: 'Abra o arquivo que recebeu, vote e devolva sua resposta.', steps: [
+        { title: 'Guarde o arquivo recebido', body: 'Salve o arquivo que a pessoa enviou, por exemplo na pasta Downloads. Lembre onde o colocou.', expect: 'O nome do arquivo da votação geralmente termina em .json.' },
         { title: 'Abra Minhas votações', body: 'Abra o Common Ground e clique em “Minhas votações”, na parte de cima da tela.', link: 'workspace', expect: 'Você verá a opção “Importar votação”.' },
-        { title: 'Escolha Importar votação', body: 'Clique em “Importar votação”. Uma janela do computador permitirá escolher o arquivo.', expect: 'Uma janela do computador permitirá escolher um arquivo.' },
+        { title: 'Escolha Importar votação', body: 'Clique em “Importar votação”.', expect: 'O computador abre uma janela para você escolher o arquivo.' },
         { title: 'Encontre o arquivo', body: 'Na janela que abriu, procure a pasta onde salvou o arquivo, como Downloads. Clique no arquivo da votação e depois em “Abrir”. Se for a primeira vez, informe seu nome e e-mail quando a tela pedir e clique em “Salvar e continuar”.', expect: 'A pergunta da votação aparecerá em Minhas votações. Confira se é a votação que esperava.' },
         { title: 'Escolha e envie seu voto', body: 'Leia a pergunta. Mova a barra para escolher sua nota ou siga as opções para dividir o orçamento. Clique em “Enviar voto”.', expect: 'A tela informará que seu voto foi salvo neste navegador. Ainda falta enviá-lo à pessoa que organiza.' },
         { title: 'Devolva seu voto', body: 'Na votação, clique em “Compartilhar votação”. O computador baixará um arquivo. Envie esse arquivo de volta para quem organiza, pelo meio combinado com ela.', expect: 'Peça à pessoa que organiza para confirmar que recebeu o arquivo. Apenas salvar no seu computador não entrega o voto.' },
       ] },
-      { id: 'organizer', title: 'Quero organizar uma votação por arquivo', intro: 'Você criará uma pergunta e trocará arquivos com as pessoas que vão votar.', steps: [
+      { id: 'organizer', title: 'Quero organizar uma votação por arquivo', intro: 'Crie a pergunta, envie o arquivo e reúna as respostas.', steps: [
         { title: 'Abra Minhas votações', body: 'No Common Ground, clique em “Minhas votações” e depois em “Criar votação”. Se solicitado, informe seu nome e e-mail e salve o perfil.', link: 'workspace', expect: 'A tela de criação de uma votação será aberta.' },
         { title: 'Escreva a pergunta', body: 'Escolha o tipo de votação e preencha a pergunta e os outros campos solicitados. Confira o texto e crie a votação.', expect: 'A votação aparecerá em Minhas votações.' },
         { title: 'Envie a votação às pessoas', body: 'Na votação criada, abra “Opções da votação” e clique em “Compartilhar votação”. Envie o arquivo baixado para as pessoas que vão participar.', expect: 'Cada pessoa deverá abrir o arquivo, votar e enviar um arquivo de volta para você.' },
@@ -27,7 +26,7 @@ export const guideLessons: Record<'pt-BR' | 'en-US', { welcome: string; lead: st
         { title: 'Guarde sua cópia', body: 'Em “Opções da votação”, escolha “Salvar cópia da organização”. Guarde esse arquivo em local seguro: ele contém a chave para apurar a votação. Não envie essa cópia às pessoas que vão votar.' },
         { title: 'Encerre quando todos tiverem votado', body: 'Confira se importou todos os votos. Abra “Opções da votação” e escolha “Encerrar votação”. O encerramento é definitivo.', expect: 'São necessários pelo menos três votos válidos para mostrar o resultado. Com menos de três, a votação termina sem publicar resultado.' },
       ] },
-      { id: 'network', title: 'Quero usar o app com SyftBox', intro: 'Este caminho instala programas no computador. A instalação atual exige alguns comandos; se precisar, peça a uma pessoa de confiança para ajudar. O app instalado ainda aparece principalmente em inglês.', steps: [
+      { id: 'network', title: 'Quero usar o app com SyftBox', intro: 'Instale o app no computador. A interface instalada aparece principalmente em inglês.', steps: [
         { title: 'Combine a rede com sua comunidade', body: 'Pergunte a quem organiza qual rede SyftBox será usada. Cada pessoa precisará instalar o app em seu próprio computador e entrar nessa mesma rede. O site sozinho não conecta você à rede.' },
         { title: 'Instale o SyftBox', body: 'Abra o guia oficial do SyftBox em outra aba e siga os passos de instalação para seu computador. O SyftBox é o programa que ajudará os computadores a trocar informações.', link: 'syftbox', expect: 'Ao iniciar o programa pela primeira vez, siga as instruções de entrada. Ele pode pedir seu e-mail e um código enviado para esse endereço. Não entregue esse código a outras pessoas.' },
         { title: 'Mantenha o SyftBox aberto', body: 'Entre no SyftBox e deixe o programa funcionando. Abra outra janela para continuar. Peça ajuda se não souber qual rede escolher ou se a tela for diferente do guia oficial.' },
@@ -53,23 +52,22 @@ export const guideLessons: Record<'pt-BR' | 'en-US', { welcome: string; lead: st
     ],
   },
   'en-US': {
-    welcome: 'Let’s do this together', lead: 'You do not need to be a computer expert to start. Choose what you want to do. We will explain one thing at a time.', choose: 'What would you like to do?', start: 'Start', menu: 'Choose another path', previous: 'Previous step', next: 'Next step', progress: 'Step {current} of {total}', expected: 'What you should see', open: 'Open', copy: 'Copy command', copied: 'Command copied.', copyFailed: 'Could not copy. Select the text and copy it with your keyboard.', finish: 'I have finished', help: 'If a screen looks different or you are unsure, ask someone you trust for help. Do not share passwords or email codes.',
     lessons: [
-      { id: 'practice', title: 'I want to practice', intro: 'This is practice. Your test vote is not sent to your community.', steps: [
-        { title: 'Open the examples', body: 'Open the Common Ground home page. Look for “Try voting”.', link: 'home', expect: 'You will see two examples: a bike lane and a budget for a square.' },
-        { title: 'Choose the bike lane', body: 'On “Do you support a local bike lane?”, click “Give my rating”.', expect: 'You will see the question and a bar for your rating.' },
-        { title: 'Choose a rating', body: 'Move the marker on the bar. Zero means you do not support it; 100 means you fully support it. You can choose any number in between.' },
-        { title: 'Submit your practice vote', body: 'Click “Submit practice vote” and wait for the confirmation.', expect: 'You will see a simulated result. This is practice, not a community vote.' },
+      { id: 'practice', title: 'Practice voting', intro: 'Your practice vote stays in this browser.', steps: [
+        { title: 'Open the examples', body: 'On the home page, look for “Try voting”.', link: 'home', expect: 'Two examples: a bike lane and a budget for a square.' },
+        { title: 'Choose the bike lane', body: 'On the bike lane question, click “Give my rating”.', expect: 'The question opens with a bar for your rating.' },
+        { title: 'Choose a rating', body: 'Move the marker on the bar. Zero means “no support” and 100 means “full support”.' },
+        { title: 'Submit your practice vote', body: 'Click “Submit practice vote”.', expect: 'A simulated result appears on screen.' },
       ] },
-      { id: 'participant', title: 'I received a vote as a file', intro: 'Choose this if someone sent you a voting file. The file usually ends in .json.', steps: [
-        { title: 'Save the file you received', body: 'Ask the organizer for the voting file. Save it on your computer, for example in Downloads. Remember where you saved it.' },
+      { id: 'participant', title: 'I received a vote as a file', intro: 'Open the file you received, vote, and send it back.', steps: [
+        { title: 'Save the file you received', body: 'Save the file the organizer sent, for example in Downloads. Remember where you saved it.', expect: 'The voting file name usually ends in .json.' },
         { title: 'Open My votes', body: 'Open Common Ground and click “My votes” at the top of the page.', link: 'workspace', expect: 'You will see “Import a vote”.' },
-        { title: 'Choose Import a vote', body: 'Click “Import a vote”. Your computer will open a window to choose a file.', expect: 'Your computer will open a window to choose a file.' },
+        { title: 'Choose Import a vote', body: 'Click “Import a vote”.', expect: 'Your computer opens a window where you can choose the file.' },
         { title: 'Find the file', body: 'In that window, open the folder where you saved it, such as Downloads. Select the voting file and click “Open”. If this is your first time, enter your name and email when asked and click “Save and continue”.', expect: 'The vote should appear in My votes. Check that it is the one you expected.' },
         { title: 'Choose and submit your vote', body: 'Read the question. Move the bar to choose a rating, or follow the options to divide the budget. Click “Submit vote”.', expect: 'The screen says the vote was saved in this browser. You still need to send it back to the organizer.' },
         { title: 'Send your vote back', body: 'On the vote, click “Share this vote”. Your computer downloads a file. Send this file to the organizer using the method you agreed on.', expect: 'Ask the organizer to confirm receipt. Saving on your computer alone does not deliver the vote.' },
       ] },
-      { id: 'organizer', title: 'I want to organize a vote with files', intro: 'You will create a question and exchange files with the people voting.', steps: [
+      { id: 'organizer', title: 'I want to organize a vote with files', intro: 'Write the question, share the file, and collect replies.', steps: [
         { title: 'Open My votes', body: 'In Common Ground, click “My votes”, then “Create a vote”. If asked, enter your name and email and save your profile.', link: 'workspace', expect: 'The vote creation screen opens.' },
         { title: 'Write the question', body: 'Choose the type of vote and fill in the question and other requested fields. Check the text and create the vote.', expect: 'The vote appears in My votes.' },
         { title: 'Send the vote to participants', body: 'On the vote, open “Voting options” and click “Share this vote”. Send the downloaded file to the people who will vote.', expect: 'Each person needs to open the file, vote and send a file back to you.' },
@@ -77,7 +75,7 @@ export const guideLessons: Record<'pt-BR' | 'en-US', { welcome: string; lead: st
         { title: 'Keep your organizer backup', body: 'In “Voting options”, choose “Save organizer backup”. Keep this file safe: it contains the key needed to count the vote. Do not send it to voters.' },
         { title: 'Close when everyone has voted', body: 'Check that all votes have been imported. Open “Voting options” and choose “Close voting”. Closing is final.', expect: 'At least three valid votes are needed to publish a result. With fewer, voting closes without a published result.' },
       ] },
-      { id: 'network', title: 'I want to use the SyftBox app', intro: 'This installs programs on your computer. The current installation requires commands; ask someone you trust for help if needed. The installed app is mainly in English.', steps: [
+      { id: 'network', title: 'I want to use the SyftBox app', intro: 'Set up the app on your computer and vote over your community’s network.', steps: [
         { title: 'Agree on a network', body: 'Ask the organizer which SyftBox network to use. Each person needs the app on their own computer and must join the same network. The website alone does not connect you.' },
         { title: 'Install SyftBox', body: 'Open the official SyftBox guide in another tab and follow the installation steps for your computer. SyftBox is the program that helps computers exchange information.', link: 'syftbox', expect: 'On first launch, follow the sign-in instructions. You may be asked for your email and a code sent to it. Do not give the code to anyone else.' },
         { title: 'Keep SyftBox open', body: 'Sign in and leave SyftBox running. Open another window to continue. Ask for help if you do not know which network to choose or the screen looks different.' },
