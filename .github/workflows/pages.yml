@@ -2,7 +2,7 @@ name: Publish Common Ground web app
 
 on:
   push:
-    branches: [gh-pages]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
