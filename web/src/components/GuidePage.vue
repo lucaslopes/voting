@@ -1,41 +1,72 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useI18n } from '@/i18n'
 import { routeHref } from '@/lib/routes'
-import { guideContent } from '@/lib/guide-content'
+import { guideLessons } from '@/lib/guide-lessons'
+
 const { locale } = useI18n()
-const c = computed(() => guideContent[locale.value])
-const lanes = computed(() => [c.value.organizer, 'SyftBox', c.value.participant, 'SyftBox', 'SyftBox', c.value.organizer])
-function goToSection(id: string): void {
-  document.getElementById(id)?.focus({ preventScroll: true })
-  document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' })
+const c = computed(() => guideLessons[locale.value])
+const selected = ref<string | null>(null)
+const index = ref(0)
+const heading = ref<HTMLElement | null>(null)
+const copyStatus = ref('')
+const lesson = computed(() => c.value.lessons.find((item) => item.id === selected.value))
+const step = computed(() => lesson.value?.steps[index.value])
+const progress = computed(() => c.value.progress.replace('{current}', String(index.value + 1)).replace('{total}', String(lesson.value?.steps.length ?? 0)))
+const links = { home: routeHref('home'), workspace: routeHref('workspace'), syftbox: 'https://syftbox-documentation.openmined.org/get-started', uv: 'https://docs.astral.sh/uv/getting-started/installation/', git: 'https://git-scm.com/downloads' }
+
+async function focusHeading(): Promise<void> {
+  await nextTick()
+  heading.value?.focus({ preventScroll: true })
+  heading.value?.scrollIntoView({ block: 'start', behavior: 'auto' })
 }
-const commands = `mkdir -p "$HOME/Code/common-ground-install"
-git clone https://github.com/lucaslopes/voting.git "$HOME/Code/common-ground-install/syftbox-voting"
-syftbox app install "$HOME/Code/common-ground-install/syftbox-voting"
-syftbox app list`
+function choose(id: string | null): void { selected.value = id; index.value = 0; copyStatus.value = ''; void focusHeading() }
+function move(amount: number): void { if (!lesson.value) return; index.value = Math.max(0, Math.min(lesson.value.steps.length - 1, index.value + amount)); copyStatus.value = ''; void focusHeading() }
+async function copy(command: string): Promise<void> {
+  try { await navigator.clipboard.writeText(command); copyStatus.value = c.value.copied }
+  catch { copyStatus.value = c.value.copyFailed }
+}
 </script>
 <template>
-  <article class="guide-page">
-    <a class="back-link" :href="routeHref('home')">← {{ c.back }}</a>
-    <header class="guide-hero"><p class="guide-eyebrow">{{ c.eyebrow }}</p><h1 tabindex="-1">{{ c.title }}</h1><p>{{ c.intro }}</p></header>
-    <section><h2>{{ c.choose }}</h2><div class="guide-cards">
-      <article><span aria-hidden="true">01</span><h3>{{ c.practice }}</h3><p>{{ c.practiceBody }}</p><button type="button" class="guide-section-link" @click="goToSection('guide-browser')">{{ c.browser }} →</button></article>
-      <article><span aria-hidden="true">02</span><h3>{{ c.files }}</h3><p>{{ c.filesBody }}</p><button type="button" class="guide-section-link" @click="goToSection('guide-browser')">{{ c.browser }} →</button></article>
-      <article><span aria-hidden="true">03</span><h3>{{ c.network }}</h3><p>{{ c.networkBody }}</p><button type="button" class="guide-section-link" @click="goToSection('guide-install')">{{ c.install }} →</button></article>
-    </div></section>
-    <section><h2>{{ c.concepts }}</h2><p>{{ c.conceptsBody }}</p></section>
-    <section><h2 id="guide-browser" tabindex="-1">{{ c.browser }}</h2><p>{{ c.browserBody }}</p><p class="guide-note">{{ c.browserBackup }}</p></section>
-    <section><h2 id="guide-install" tabindex="-1">{{ c.install }}</h2><p>{{ c.installIntro }}</p><p><a href="https://syftbox-documentation.openmined.org/get-started">{{ c.official }}</a> · <a href="https://docs.astral.sh/uv/getting-started/installation/">{{ c.uv }}</a></p>
-      <ol class="guide-steps"><li v-for="step in c.steps" :key="step">{{ step }}</li></ol>
-      <p>{{ c.commandsNote }}</p><pre class="guide-code"><code>{{ commands }}</code></pre><p>{{ c.port }}</p>
-      <a href="https://github.com/lucaslopes/voting#readme">{{ c.repo }} ↗</a>
-    </section>
-    <section><h2>{{ c.journey }}</h2><p>{{ c.journeyIntro }}</p><ol class="guide-flow"><li v-for="(step, index) in c.flow" :key="step"><span class="guide-lane">{{ lanes[index] }}</span><span>{{ step }}</span></li></ol>
-      <div class="guide-columns"><div><h3>{{ c.organizer }}</h3><p>{{ c.organizerBody }}</p></div><div><h3>{{ c.participant }}</h3><p>{{ c.participantBody }}</p></div></div>
-    </section>
-    <section><h2>{{ c.architecture }}</h2><div class="guide-architecture"><p>{{ c.architectureWeb }}</p><p>{{ c.architectureApp }}</p></div></section>
-    <section><h2>{{ c.privacy }}</h2><p>{{ c.privacyBody }}</p><p class="guide-note">{{ c.backup }}</p></section>
-    <section><h2>{{ c.trouble }}</h2><ul><li v-for="problem in c.problems" :key="problem">{{ problem }}</li></ul><p>{{ c.limits }}</p></section>
+  <article class="guide-page guide-friendly">
+    <a class="back-link" :href="routeHref('home')">{{ locale === 'pt-BR' ? 'Voltar ao início' : 'Back to home' }}</a>
+    <template v-if="!lesson">
+      <header class="guide-hero"><p class="guide-eyebrow">COMMON GROUND</p><h1 ref="heading" tabindex="-1">{{ c.welcome }}</h1><p>{{ c.lead }}</p></header>
+      <section aria-labelledby="choose-guide"><h2 id="choose-guide">{{ c.choose }}</h2>
+        <div class="guide-paths"><article v-for="item in c.lessons" :key="item.id" class="guide-path">
+          <h3>{{ item.title }}</h3><p>{{ item.intro }}</p><button type="button" class="guide-path-button" @click="choose(item.id)">{{ c.start }}<span class="sr-only">: {{ item.title }}</span></button>
+        </article></div>
+      </section>
+      <section class="guide-overview" :aria-label="locale === 'pt-BR' ? 'Como a votação acontece' : 'How a vote happens'">
+        <h2>{{ locale === 'pt-BR' ? 'Como uma votação por arquivo acontece' : 'How a vote by file happens' }}</h2>
+        <p>{{ locale === 'pt-BR' ? 'Cada pessoa faz sua parte. O arquivo leva a votação de uma pessoa para outra.' : 'Each person does their part. The file carries the vote from one person to another.' }}</p>
+        <ol class="guide-overview-flow">
+          <li>{{ locale === 'pt-BR' ? 'A pessoa que organiza cria a pergunta' : 'The organizer creates the question' }}</li>
+          <li>{{ locale === 'pt-BR' ? 'Ela envia o arquivo para você' : 'They send the file to you' }}</li>
+          <li>{{ locale === 'pt-BR' ? 'Você abre, vota e devolve o arquivo' : 'You open it, vote and send it back' }}</li>
+          <li>{{ locale === 'pt-BR' ? 'A pessoa que organiza reúne os votos' : 'The organizer gathers the votes' }}</li>
+        </ol>
+        <p>{{ locale === 'pt-BR' ? 'No caminho SyftBox, cada pessoa usa o app instalado e o programa ajuda a levar as informações pela rede.' : 'With SyftBox, each person uses the installed app, and the program helps carry information across the network.' }}</p>
+      </section>
+      <p class="guide-help">{{ c.help }}</p>
+    </template>
+    <template v-else-if="step">
+      <div class="guide-lesson-head"><button type="button" class="guide-menu-button" @click="choose(null)">{{ c.menu }}</button>
+        <p class="guide-eyebrow">{{ lesson.title }}</p><h1 ref="heading" tabindex="-1">{{ step.title }}</h1>
+        <p class="guide-progress">{{ progress }}</p>
+      </div>
+      <section class="guide-step-card" aria-live="polite">
+        <p>{{ step.body }}</p>
+        <a v-if="step.link" class="guide-open-link" :href="links[step.link]" target="_blank" rel="noopener noreferrer">{{ c.open }}: {{ step.link === 'syftbox' ? 'SyftBox' : step.link === 'uv' ? 'uv' : step.link === 'git' ? 'Git' : step.link === 'workspace' ? (locale === 'pt-BR' ? 'Minhas votações' : 'My votes') : 'Common Ground' }} ({{ locale === 'pt-BR' ? 'abre em outra aba' : 'opens in a new tab' }})</a><p v-if="step.link" class="guide-return">{{ locale === 'pt-BR' ? 'Depois, volte a esta aba para continuar neste passo.' : 'Then return to this tab to continue this step.' }}</p>
+        <div v-if="step.command" class="guide-command"><pre><code>{{ step.command }}</code></pre><button type="button" @click="copy(step.command)">{{ c.copy }}</button><p role="status">{{ copyStatus }}</p></div>
+        <div v-if="step.expect" class="guide-expected"><strong>{{ c.expected }}</strong><p>{{ step.expect }}</p></div>
+      </section>
+      <nav class="guide-pagination" :aria-label="locale === 'pt-BR' ? 'Navegação dos passos' : 'Step navigation'">
+        <button type="button" :disabled="index === 0" @click="move(-1)">{{ c.previous }}</button>
+        <button v-if="index < lesson.steps.length - 1" type="button" class="guide-next" @click="move(1)">{{ c.next }}</button>
+        <button v-else type="button" class="guide-next" @click="choose(null)">{{ c.finish }}</button>
+      </nav>
+      <p class="guide-help">{{ c.help }}</p>
+    </template>
   </article>
 </template>
