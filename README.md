@@ -12,7 +12,7 @@ Install [SyftBox](https://syftbox-documentation.openmined.org/get-started) and [
 
 ```sh
 mkdir -p "$HOME/Code/common-ground-install"
-git clone --branch gh-pages --single-branch https://github.com/lucaslopes/voting.git "$HOME/Code/common-ground-install/syftbox-voting"
+git clone https://github.com/lucaslopes/voting.git "$HOME/Code/common-ground-install/syftbox-voting"
 syftbox app install "$HOME/Code/common-ground-install/syftbox-voting"
 syftbox app list
 ```
